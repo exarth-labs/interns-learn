@@ -9,7 +9,7 @@
     <div class="row mb-4 text-right">
         <div class="col-12">
             <a href="{% url 'company:job-add' %}" class="btn btn-primary">
-                <i class="fa fa-plus"></i> Open Internship
+                <i class="fa fa-plus"></i> Internships
             </a>
         </div>
     </div>
@@ -18,68 +18,13 @@
         <div class="col-12">
 
             <div class="card">
-                <div class="card-body">
+                <div class="card-body border p-0">
                     {% if object_list %}
 
-                        <div class="table-responsive">
-                            <table class="table table-centered table-nowrap table-hover">
-                                <thead class="thead-light">
-                                <tr>
-                                    <th scope="col">Title</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Created On</th>
-                                    <th scope="col">Reviews</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                {% for object in object_list %}
-                                    <tr>
-                                        <td>
-                                            <p class="mb-0">
-                                                <b><a href="#">{{ object.title }}</a></b>
-                                            </p>
-                                            <p class="mb-0 small">{{ object.category }}</p>
-                                        </td>
-                                        <td>
-
-                                            {% if object.status == 'open' %}
-                                                <b class="text-success">
-                                                    <i class="fa fa-check-circle"></i> Open
-                                                </b>
-                                            {% else %}
-                                                <b class="text-danger">
-                                                    <i class="fa fa-times-circle"></i> Closed
-                                                </b>
-                                            {% endif %}
-
-                                        </td>
-                                        <td>{{ object.created_on.date }}</td>
-                                        <td>
-                                            <a href="{% url 'company:review-list' object.pk %}">
-                                                <b>
-                                                    <i class="fa fa-thumbs-up"></i>
-                                                    {{ object.reviews.count }}
-                                                </b>
-                                            </a>
-                                        </td>
-                                        <td>
-                                            <a href="{% url 'company:job-update' object.pk %}">
-                                                <b><i class="fa fa-edit"></i></b>
-                                            </a>
-                                            <a href="{% url 'company:job-delete' object.pk %}" class="text-danger">
-                                                <b><i class="fa fa-trash"></i></b>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-
-                                </tbody>
-                            </table>
-                        </div>
+                        {% include 'company/include/job_list_div.html' %}
 
                     {% else %}
-                        <p class="text-danger mb-0">
+                        <p class="text-danger mb-0 p-4">
                             <b><i class="fa fa-exclamation-circle"></i> No internships found.</b>
                         </p>
                     {% endif %}
