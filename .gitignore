@@ -129,4 +129,5 @@ migrations/
 .pyre/
 media/
 .idea/
-
+.env
+*.sqlite3
