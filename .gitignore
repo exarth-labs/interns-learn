@@ -130,4 +130,4 @@ migrations/
 .pyre/
 media/
 .idea/
-
+*.sqlite3
